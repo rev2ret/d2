@@ -429,6 +429,12 @@ func finishLayout(workCtx context.Context, graph *d2graph.Graph, input seedInput
 					}
 					accept = kept.graph == refined.graph
 				}
+				if !accept {
+					accept, err = prefersNestedDirection(workCtx, best, refined)
+					if err != nil {
+						return err
+					}
+				}
 				if accept {
 					best = refined
 					structuralRefined = true

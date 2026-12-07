@@ -389,7 +389,7 @@ func Align(ctx context.Context, graph *layoutgraph.Graph) error {
 			break
 		}
 	}
-	return nil
+	return alignUnroutableSlivers(ctx, graph, txn)
 }
 
 func Swap(ctx context.Context, graph *layoutgraph.Graph) error {
