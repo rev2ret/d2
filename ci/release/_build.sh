@@ -65,10 +65,11 @@ sh_c GOOS="$GOOS" GOARCH="$GOARCH" go build -mod=readonly -pgo=off -tags=d2relea
 # bytes for TALA's multi-rank cyclic container split and incoming tree
 # direction fixes, 100,000 bytes for TALA's joint cross-stage leaf-bank
 # pipeline ordering, 150,000 bytes for TALA's quality-gated elastic node
-# stretching and multi-port routing pass, and 50,000 bytes for TALA's 5% to 95%
-# side port bounds, center preference, and collinear segment separation
-# (macos/amd64 measures 47,068,384 bytes).
-MAX_RELEASE_BINARY_BYTES=${MAX_RELEASE_BINARY_BYTES:-47100000}
+# stretching and multi-port routing pass, 50,000 bytes for TALA's 5% to 95%
+# side port bounds, center preference, and collinear segment separation, and
+# 100,000 bytes for per-shape default node padding and compact-node TALA/ELK
+# layout/routing guards (macos/amd64 measures 47,142,704 bytes).
+MAX_RELEASE_BINARY_BYTES=${MAX_RELEASE_BINARY_BYTES:-47200000}
 # The v0.10.0 archive budget of 19,000,000 bytes plus 50,000 for TALA's
 # default-mode layout fixes, 50,000 for endpoint label pills, direct
 # cross-node handoffs, and union-reserved layout reuse, 100,000 for TALA's
@@ -77,10 +78,11 @@ MAX_RELEASE_BINARY_BYTES=${MAX_RELEASE_BINARY_BYTES:-47100000}
 # for TALA's route symmetry and placement correctness fixes, 50,000 for
 # TALA's directed container split, child growth push, and tiered scoring fixes,
 # 50,000 for TALA's joint cross-stage leaf-bank pipeline ordering, 50,000 for
-# TALA's quality-gated elastic node stretching and multi-port routing pass, and
-# 50,000 for TALA's 5% to 95% side port bounds and collinear separation.
+# TALA's quality-gated elastic node stretching and multi-port routing pass,
+# 50,000 for TALA's 5% to 95% side port bounds and collinear separation, and
+# 50,000 for per-shape default node padding and compact-node layout guards.
 # macOS/amd64 is the largest of the six downloads.
-MAX_RELEASE_ARCHIVE_BYTES=${MAX_RELEASE_ARCHIVE_BYTES:-19550000}
+MAX_RELEASE_ARCHIVE_BYTES=${MAX_RELEASE_ARCHIVE_BYTES:-19600000}
 sh_c "$RELEASE_TOOL" verify-binary \
   --path "'$BINARY'" \
   --goos "$GOOS" \
